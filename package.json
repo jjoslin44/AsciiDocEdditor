@@ -1,0 +1,139 @@
+{
+  "name": "asciidoc-visual-editor",
+  "displayName": "AsciiDoc Visual Editor",
+  "description": "Edit .adoc files as simple text boxes, lists and tables, and export them to PDF.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "asciidocVisual.editor",
+        "displayName": "AsciiDoc Visual Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.{adoc,asciidoc,asc}"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "asciidocVisual.new",
+        "title": "New Document",
+        "category": "AsciiDoc Visual",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "asciidocVisual.open",
+        "title": "Open in Visual Editor",
+        "category": "AsciiDoc Visual",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "asciidocVisual.source",
+        "title": "Show AsciiDoc Source",
+        "category": "AsciiDoc Visual",
+        "icon": "$(code)"
+      },
+      {
+        "command": "asciidocVisual.preview",
+        "title": "Preview PDF to the Side",
+        "category": "AsciiDoc Visual",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "asciidocVisual.pdf",
+        "title": "Export to PDF",
+        "category": "AsciiDoc Visual",
+        "icon": "$(file-pdf)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "asciidocVisual.open",
+          "when": "!activeCustomEditorId && resourceExtname =~ /^\\.(adoc|asciidoc|asc)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "asciidocVisual.source",
+          "when": "activeCustomEditorId == asciidocVisual.editor",
+          "group": "navigation"
+        },
+        {
+          "command": "asciidocVisual.preview",
+          "when": "resourceExtname =~ /^\\.(adoc|asciidoc|asc)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "asciidocVisual.pdf",
+          "when": "resourceExtname =~ /^\\.(adoc|asciidoc|asc)$/",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "asciidocVisual.pdf",
+          "when": "resourceExtname =~ /^\\.(adoc|asciidoc|asc)$/"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AsciiDoc Visual Editor",
+      "properties": {
+        "asciidocVisual.pdf.browserPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Chrome, Chromium or Edge executable used to create PDFs. Leave empty to find one automatically."
+        },
+        "asciidocVisual.pdf.pageSize": {
+          "type": "string",
+          "enum": [
+            "Letter",
+            "A4",
+            "Legal"
+          ],
+          "default": "Letter",
+          "description": "PDF page size."
+        },
+        "asciidocVisual.pdf.pageNumbers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Print page numbers at the bottom of each page."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:vscode": "node test/vscode/run.js",
+    "package": "vsce package --allow-missing-repository --skip-license",
+    "vendor": "node -e \"const f=require('fs');for(const n of ['legacy/build/pdf.min.mjs','legacy/build/pdf.worker.min.mjs','LICENSE'])f.copyFileSync('node_modules/pdfjs-dist/'+n,'media/pdfjs/'+n.split('/').pop())\""
+  },
+  "dependencies": {
+    "@asciidoctor/core": "^4.4.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^26.3.0"
+  }
+}

@@ -1,0 +1,6 @@
+.vscode/**
+test/**
+*.vsix
+.gitignore
+node_modules/@asciidoctor/core/build/browser/**
+node_modules/@asciidoctor/core/types/**

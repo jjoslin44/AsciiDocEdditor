@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; color: var(--vscode-editor-foreground); background: var(--vscode-editor-background); font-family: var(--vscode-font-family); font-size: 13px; }
+
+#toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 12px; background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); border-bottom: 1px solid var(--vscode-widget-border, var(--vscode-panel-border, #8884)); }
+#toolbar .sep { width: 1px; height: 20px; margin: 0 4px; background: var(--vscode-widget-border, #8886); }
+#toolbar .spacer { flex: 1; }
+button, select { font: inherit; height: 26px; color: inherit; border: 1px solid transparent; border-radius: 4px; background: transparent; }
+button { display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground, #8883); }
+button[aria-pressed="true"] { background: var(--vscode-inputOption-activeBackground, #8885); border-color: var(--vscode-inputOption-activeBorder, #888); }
+button:disabled, select:disabled { opacity: .45; cursor: default; }
+select { padding: 0 4px; color: var(--vscode-dropdown-foreground); background: var(--vscode-dropdown-background); border-color: var(--vscode-dropdown-border, #8886); }
+button:focus-visible, select:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+#toolbar .b { font-weight: 700; min-width: 28px; justify-content: center; }
+#toolbar .i { font-style: italic; min-width: 28px; justify-content: center; }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+
+#doc { max-width: 860px; margin: 0 auto; padding: 20px 70px 40vh 32px; font: 11pt/1.5 "Liberation Sans", Arial, Helvetica, sans-serif; }
+
+.block { position: relative; margin: 0 0 10px; border: 1px solid var(--vscode-widget-border, #8884); border-radius: 4px; padding: 7px 10px; }
+.block:hover { border-color: var(--vscode-input-border, #888a); }
+.block:focus-within { border-color: var(--vscode-focusBorder); }
+.field { position: relative; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.5em; }
+.field.empty::before { content: attr(data-placeholder); color: var(--vscode-input-placeholderForeground, #888); position: absolute; left: 0; right: 0; pointer-events: none; font-weight: 400; }
+.l1, .l2, .l3, .l4, .l5, .l6 { font-weight: 700; line-height: 1.25; min-height: 1.25em; }
+.l1 { font-size: 24pt; }
+.l2 { font-size: 18pt; }
+.l3 { font-size: 15pt; }
+.l4 { font-size: 13pt; }
+.l5 { font-size: 12pt; }
+.l6 { font-size: 11pt; }
+.chip { font-family: var(--vscode-editor-font-family, monospace); font-size: .88em; padding: 0 3px; border-radius: 3px; background: var(--vscode-textCodeBlock-background, #8882); overflow-wrap: anywhere; }
+.tag { font: 11px var(--vscode-editor-font-family, monospace); color: var(--vscode-descriptionForeground); margin-bottom: 3px; white-space: pre-wrap; }
+
+.item { display: flex; }
+.item .marker { flex: 0 0 2em; text-align: right; padding-right: .6em; user-select: none; }
+.item .field { flex: 1; min-width: 0; }
+/* Keep bullets and numbers next to centered or right-aligned text. */
+.block[data-align="center"] .item { justify-content: center; }
+.block[data-align="right"] .item { justify-content: flex-end; }
+.block:is([data-align="center"], [data-align="right"]) .item .marker { flex-basis: auto; }
+.block:is([data-align="center"], [data-align="right"]) .item .field { flex: 0 1 auto; min-width: 5em; }
+.block:is([data-align="center"], [data-align="right"]) .item .field:not(.empty) { min-width: 1px; }
+.item[data-level="2"] { margin-left: 1.8em; }
+.item[data-level="3"] { margin-left: 3.6em; }
+.item[data-level="4"] { margin-left: 5.4em; }
+.item[data-level="5"] { margin-left: 7.2em; }
+
+table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+td, th { border: 1px solid var(--vscode-widget-border, #8888); padding: 4px 7px; vertical-align: top; text-align: left; font-weight: 400; }
+th { background: var(--vscode-textCodeBlock-background, #8882); font-weight: 700; }
+td:focus-within, th:focus-within { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+.tabletools { display: none; flex-wrap: wrap; gap: 2px; margin-top: 6px; font: 12px var(--vscode-font-family); }
+.block:focus-within .tabletools { display: flex; }
+
+textarea { display: block; width: 100%; resize: none; border: 0; outline: none; padding: 0; overflow: hidden; color: inherit; background: transparent; font: 12px/1.5 var(--vscode-editor-font-family, monospace); }
+
+/* In the right margin, so it never covers text. */
+.tools { position: absolute; top: -1px; left: 100%; display: none; background: var(--vscode-editorWidget-background, #333); border: 1px solid var(--vscode-widget-border, #8888); border-radius: 4px; font: 12px var(--vscode-font-family); z-index: 1; }
+.block:hover > .tools, .block > .tools:focus-within { display: flex; }
+/* Fills the gap above a box, so hovering between two boxes reveals the + in the left margin. */
+.adder { position: absolute; left: -28px; right: 0; top: -15px; height: 18px; display: flex; align-items: center; opacity: 0; z-index: 2; }
+.adder:hover { opacity: 1; }
+.adder::after { content: ''; flex: 1; height: 2px; background: var(--vscode-focusBorder); pointer-events: none; }
+.adder button { width: 22px; height: 18px; padding: 0; justify-content: center; font: 700 14px/1 var(--vscode-font-family); color: var(--vscode-button-foreground, #fff); background: var(--vscode-button-background, #0078d4); }
+.adder button:hover:not(:disabled) { background: var(--vscode-button-hoverBackground, #026ec1); }
+
+.tools button { width: 21px; height: 22px; padding: 0; justify-content: center; }

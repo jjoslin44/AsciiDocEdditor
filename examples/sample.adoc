@@ -1,0 +1,47 @@
+[.text-center]
+= Project Notes
+
+This is a *visual* editor for AsciiDoc. Text can be _italic_, *_both_*, or [.size-18]#a different size#.
+
+[.text-right]
+Right-aligned text.
+
+== Shopping
+
+[.text-center]
+* Fruit
+** Apples
+** Pears
+* Bread
+
+//-
+
+. Open the file
+. Edit it
+.. in the visual editor
+. Export to PDF
+
+[.text-center]
+=== Prices
+
+[%header,cols="1,^1,>1"]
+|===
+|Item
+|Amount
+|Price
+
+|Apples
+|6
+|*$3.00*
+
+|Bread
+|1
+|$4.50
+|===
+
+NOTE: Markup the editor has no button for, like `code` or https://asciidoc.org[links], is kept as is.
+
+[source,js]
+----
+console.log("kept as source");
+----

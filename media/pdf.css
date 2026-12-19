@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 11pt/1.5 "Liberation Sans", Arial, Helvetica, sans-serif; color: #1a1a1a; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.1em 0 .4em; break-after: avoid; font-weight: 700; }
+h1 { font-size: 24pt; margin-top: 0; }
+h2 { font-size: 18pt; }
+h3 { font-size: 15pt; }
+h4 { font-size: 13pt; }
+h5 { font-size: 12pt; }
+h6 { font-size: 11pt; }
+p { margin: 0 0 .7em; overflow-wrap: break-word; }
+a { color: #0b57a4; }
+ul, ol { margin: 0 0 .7em; padding-left: 1.8em; }
+li > p { margin-bottom: .2em; }
+li > div > ul, li > div > ol { margin-bottom: .2em; }
+ol.arabic { list-style-type: decimal; }
+ol.loweralpha { list-style-type: lower-alpha; }
+ol.lowerroman { list-style-type: lower-roman; }
+ol.upperalpha { list-style-type: upper-alpha; }
+ol.upperroman { list-style-type: upper-roman; }
+ul.checklist, ul.none, ul.no-bullet { list-style: none; padding-left: .4em; }
+dt { font-weight: 700; }
+dd { margin: 0 0 .6em 1.5em; }
+table.tableblock { border-collapse: collapse; margin: 0 0 1em; }
+table.stretch { width: 100%; }
+table.tableblock > caption, .title { text-align: left; font-style: italic; margin-bottom: .3em; color: #444; }
+table.tableblock th, table.tableblock td { border: 1px solid #b5b5b5; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+table.tableblock th { background: #f0f0f0; font-weight: 700; }
+table.tableblock p { margin: 0; }
+.halign-center { text-align: center !important; }
+.halign-right { text-align: right !important; }
+tr, img, .admonitionblock { break-inside: avoid; }
+thead { display: table-header-group; }
+pre, code, kbd { font-family: "Liberation Mono", Consolas, Menlo, monospace; font-size: .9em; }
+pre { background: #f5f5f5; border: 1px solid #ddd; padding: 8pt; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 .9em; }
+:not(pre) > code { background: #f2f2f2; padding: 0 .2em; }
+img { max-width: 100%; }
+blockquote { margin: 0 0 .9em; padding-left: 1em; border-left: 3px solid #ccc; color: #444; }
+.exampleblock > .content, .sidebarblock > .content { border: 1px solid #ccc; padding: 8pt 10pt; margin-bottom: .9em; }
+.sidebarblock > .content { background: #f7f7f7; }
+.admonitionblock table { border-collapse: collapse; margin-bottom: .9em; width: 100%; }
+.admonitionblock td { padding: 5pt 9pt; vertical-align: top; border: 0; }
+.admonitionblock td.icon { width: 1%; white-space: nowrap; font-weight: 700; border-right: 3px solid #888; }
+.admonitionblock td.icon .title { font-style: normal; margin: 0; }
+#toc { margin-bottom: 1.5em; }
+#toc ul { list-style: none; padding-left: 1.2em; }
+#toctitle { font-weight: 700; font-size: 14pt; }
+hr { border: 0; border-top: 1px solid #bbb; margin: 1em 0; }
+#header .details, .details { color: #555; margin-bottom: 1em; }
+.underline { text-decoration: underline; }
+.line-through { text-decoration: line-through; }
+.big { font-size: 1.2em; }
+.small { font-size: .85em; }
+div[style*="page-break-after"] { break-after: page; }
+/* Alignment. A heading's role sits on its whole section, so apply it to the heading only. */
+h1.text-center, [class*="sect"].text-center > :is(h2, h3, h4, h5, h6), .text-center:not([class*="sect"]) { text-align: center; }
+h1.text-right, [class*="sect"].text-right > :is(h2, h3, h4, h5, h6), .text-right:not([class*="sect"]) { text-align: right; }
+.text-justify:not([class*="sect"]) { text-align: justify; }
+/* Keep bullets and numbers next to centered or right-aligned text. */
+:is(.ulist, .olist):is(.text-center, .text-right) :is(ul, ol) { list-style-position: inside; padding-left: 0; }
+:is(.ulist, .olist):is(.text-center, .text-right) li > p { display: inline; }
